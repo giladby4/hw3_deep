@@ -48,19 +48,27 @@ def part1_generation_params():
 
 
 part1_q1 = r"""
-**Your answer:**
+We split the corpus because training on the entire text would require impossible amounts of GPU memory to store the computational graph for gradients.
+Additionally, breaking the text into batches allows the model to update its weights frequently, leading to faster and more efficient convergence.
+
 """
 
 part1_q2 = r"""
-**Your answer:**
+
+Because during training, even though we cut the text into small sequences, we pass the hidden state from one sequences to the next so the model's "brain" never actually resets.
 """
 
 part1_q3 = r"""
-**Your answer:**
+It is connected to the last answer: 
+Since we pass the hidden state from one batch to the next to maintain 'memory', shuffling would provide the model with a sequence that doesn't make sense
 """
 
 part1_q4 = r"""
-**Your answer:**
+1. We lower the temperature to make the model more focused: 
+By concentrating the probability on the most likely next characters, we reduce "noise" and help the model stick to the patterns it learned during training.
+2. When the tempreture is too high, the model become more random, giving 'weird' choise of characters similiar probability to apear as 'normal' ones.
+3. When the temperature is too low, the model is stuck on very strict patterns and bacome deterministic, so it tend to get into loops.
+
 """
 # ==============
 
